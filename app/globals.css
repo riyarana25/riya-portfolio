@@ -17,7 +17,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .center{text-align:center;display:grid;justify-items:center;gap:14px}
 .center .eyebrow::after{content:"";width:34px;height:2px;background:var(--violet)}
 .sec{position:relative;padding:110px 0 0}
-.sec h2,.reel h2{font-size:clamp(30px,4.6vw,52px);font-weight:800;letter-spacing:-.01em;margin-top:12px}
+.sec h2{font-size:clamp(30px,4.6vw,52px);font-weight:800;letter-spacing:-.01em;margin-top:12px}
 .grad{color:var(--violet)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .glass{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -149,11 +149,17 @@ main{position:relative;z-index:1}
 @media(max-width:860px){.cs-grid{grid-template-columns:1fr}.cs-side{position:relative;top:0}}
 
 /* reel */
-.reel{position:relative}
-.reel-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.reel-head{padding:0 22px;max-width:1180px;width:100%;margin:0 auto 26px}
-.reel-track{display:flex;gap:26px;padding:0 max(22px,calc((100vw - 1180px)/2 + 22px));will-change:transform;width:max-content}
-.pcard{width:min(500px,82vw);flex:none;padding:0;overflow:hidden;transform-style:preserve-3d;display:flex;flex-direction:column;position:relative}
+.reel-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.reel-ctl{display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.reel-hint{color:var(--muted);font:500 13px var(--body);margin-right:8px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--violet);background:transparent;color:var(--violet);font-size:20px;cursor:pointer;transition:.2s}
+.arrow:hover:not(:disabled){background:var(--violet);color:#0a0a0a}
+.arrow:disabled{opacity:.3;cursor:default}
+.reel-rail{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;padding:6px 0 18px;-webkit-overflow-scrolling:touch}
+.reel-rail::-webkit-scrollbar{display:none}
+.reel-rail.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.reel-track{display:flex;gap:26px;align-items:stretch;width:max-content;padding:0 max(22px,calc((100vw - 1180px)/2 + 22px))}
+.pcard{width:min(500px,82vw);flex:none;scroll-snap-align:start;scroll-margin-left:max(22px,calc((100vw - 1180px)/2 + 22px));padding:0;overflow:hidden;transform-style:preserve-3d;display:flex;flex-direction:column;position:relative}
 .art{height:150px;position:relative;display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(circle at 70% 20%,rgba(255,106,31,.16),transparent 60%)}
 .art svg{width:100%;height:100%}
 .pbody{padding:22px 24px 24px;display:grid;gap:13px;transform:translateZ(30px)}
@@ -162,8 +168,8 @@ main{position:relative;z-index:1}
 .pcard p{color:var(--muted);font-size:14.5px}
 .pcard ul{padding-left:18px;display:grid;gap:6px;font-size:14px;color:#dcdcdc}
 .pcard li::marker{color:var(--violet)}
-.reel-bar{position:absolute;left:22px;right:22px;bottom:18px;height:3px;background:var(--line);overflow:hidden;max-width:1136px;margin:0 auto}
-.reel-bar i{display:block;height:100%;background:var(--violet);transform-origin:0 50%}
+.reel-bar{height:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.reel-bar i{display:block;height:100%;background:var(--violet);transform-origin:0 50%;transition:transform .15s}
 
 /* lab */
 .lab{padding:28px;display:grid;gap:18px;margin-top:34px}
@@ -231,11 +237,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:860px){
   #stage{opacity:.4}
   .sphere{height:min(560px,104vw)}
-  .reel-pin{justify-content:flex-start;padding-top:84px}
-  .reel-head{margin-bottom:16px}
   .art{height:130px}
   .pbody{padding:16px 18px 18px;gap:10px}
-  .pcard ul li:nth-child(n+3){display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 

@@ -11,7 +11,7 @@ const POSES: Record<string, Pose> = {
   top: { x: 3.4, y: 0.1, z: -0.5, s: 0.95, color: "#f6f6f6", spin: 0.25 },
   about: { x: 0, y: 0, z: -8, s: 0.02, color: "#ff6a1f", spin: 0.3 },
   experience: { x: -3.5, y: -1.45, z: -0.5, s: 0.5, color: "#ffb347", spin: 0.5 },
-  projects: { x: 3.9, y: 2.6, z: -1, s: 0.42, color: "#ff6a1f", spin: 1.2 },
+  projects: { x: 0.4, y: 2.7, z: -1, s: 0.38, color: "#ff6a1f", spin: 1.2 },
   skills: { x: 0, y: 0, z: -6, s: 0.02, color: "#ff6a1f", spin: 0.3 },
   achievements: { x: 4.3, y: 2.3, z: -1, s: 0.5, color: "#ff4d2e", spin: 0.7 },
   contact: { x: 4.3, y: 2.5, z: -1.5, s: 0.55, color: "#ff6a1f", spin: 0.4 },

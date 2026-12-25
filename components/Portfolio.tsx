@@ -140,22 +140,53 @@ function Experience() {
 }
 
 function Projects() {
-  const ref = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
-  const [dist, setDist] = useState(0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], [0, -dist]);
-  useEffect(() => {
-    const m = () => track.current && setDist(Math.max(0, track.current.scrollWidth - window.innerWidth));
-    m(); addEventListener("resize", m); const t = setTimeout(m, 800);
-    return () => { removeEventListener("resize", m); clearTimeout(t); };
-  }, []);
+  const rail = useRef<HTMLDivElement>(null);
+  const [prog, setProg] = useState(0);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const drag = useRef({ down: false, x: 0, left: 0, moved: false });
+  const update = () => {
+    const el = rail.current; if (!el) return;
+    const max = Math.max(1, el.scrollWidth - el.clientWidth);
+    setProg(el.scrollLeft / max);
+    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft > max - 8 });
+  };
+  useEffect(() => { update(); addEventListener("resize", update); return () => removeEventListener("resize", update); }, []);
+  const go = (dir: number) => {
+    const el = rail.current; if (!el) return;
+    el.scrollBy({ left: dir * Math.min(540, el.clientWidth * 0.8), behavior: "smooth" });
+  };
+  const onDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || !rail.current) return;
+    drag.current = { down: true, x: e.clientX, left: rail.current.scrollLeft, moved: false };
+  };
+  const onMove = (e: React.PointerEvent) => {
+    const d = drag.current; if (!d.down || !rail.current) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 5) { d.moved = true; rail.current.classList.add("dragging"); }
+    if (d.moved) rail.current.scrollLeft = d.left - dx;
+  };
+  const onUp = () => {
+    drag.current.down = false; rail.current?.classList.remove("dragging");
+    setTimeout(() => { drag.current.moved = false; }, 0);
+  };
   return (
-    <section id="projects" className="reel" ref={ref} style={{ height: `calc(100svh + ${Math.max(dist, 600)}px)`, marginTop: 110 }}>
-      <div className="reel-pin">
-        <div className="reel-head"><p className="eyebrow">Selected work</p><h2>Things I <span className="grad">built</span></h2><p style={{ color: "var(--muted)", marginTop: 10 }}>Keep scrolling down to move through the projects.</p></div>
-        <motion.div className="reel-track" ref={track} style={{ x }}>
+    <section id="projects" className="sec reel">
+      <div className="wrap">
+        <Reveal>
+          <div className="reel-top">
+            <div><p className="eyebrow">Selected work</p><h2>Things I <span className="grad">built</span></h2></div>
+            <div className="reel-ctl">
+              <span className="reel-hint">Swipe or drag sideways</span>
+              <button className="arrow" onClick={() => go(-1)} disabled={edge.start} aria-label="Previous project">←</button>
+              <button className="arrow" onClick={() => go(1)} disabled={edge.end} aria-label="Next project">→</button>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+      <div className="reel-rail" ref={rail} onScroll={update} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={onUp} onClickCapture={(e) => { if (drag.current.moved) { e.preventDefault(); e.stopPropagation(); } }}>
+        <div className="reel-track">
           {PROJECTS.map((p) => (
-            <Tilt key={p.n} className="glass pcard" max={6}>
+            <Tilt key={p.n} className="glass pcard" max={4}>
               <div className="art"><ProjectArt kind={p.art} /></div>
               <div className="pbody">
                 <span className="pnum">{p.n} · {p.kicker}</span>
@@ -167,9 +198,9 @@ function Projects() {
               </div>
             </Tilt>
           ))}
-        </motion.div>
-        <div className="reel-bar" aria-hidden><motion.i style={{ scaleX: scrollYProgress }} /></div>
+        </div>
       </div>
+      <div className="wrap"><div className="reel-bar" aria-hidden><i style={{ transform: `scaleX(${Math.max(0.08, prog)})` }} /></div></div>
     </section>
   );
 }
